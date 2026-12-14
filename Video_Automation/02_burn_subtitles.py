@@ -4,7 +4,7 @@
 --------------------
 بيحرق ملف الترجمة على الفيديو بمحرك libass المدمج في FFmpeg.
 
-ميزة مهمة للعربي: المستودع فيه خط عربي جاهز في assets/fonts، والسكريبت
+ميزة مهمة للعربي: المستودع فيه خط عربي جاهز في fonts/، والسكريبت
 بيوجّه libass للمجلد ده، فالترجمة بتطلع مظبوطة على أي جهاز حتى لو الخط
 مش متثبت في النظام (زي ويندوز جديد).
 
@@ -17,7 +17,7 @@
     --font       اسم الخط (افتراضي: Noto Naskh Arabic، وهو الخط المرفق في المستودع)
     --size       حجم الخط
     --margin     المسافة من تحت
-    --fonts-dir  مجلد الخطوط (افتراضي: assets/fonts جوه المستودع)
+    --fonts-dir  مجلد الخطوط (افتراضي: fonts/ جوه المستودع)
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_FONTS = ROOT / "assets" / "fonts"
+DEFAULT_FONTS = ROOT / "fonts"
 
 
 def probe_size(video: Path) -> tuple[int, int]:
