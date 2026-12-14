@@ -108,6 +108,8 @@ Copy-Item config.example.env .env
    PIPER_CONFIG=./models/piper/ar_JO-kareem-medium.onnx.json
    ```
 
+**Narration speed:** set by `PIPER_LENGTH_SCALE` in `.env`. Lower is faster. The default in `config.example.env` is `0.65` (about 110 words per minute); Piper's own default of `1.0` reads Arabic slowly (about 76 wpm). `PIPER_GAP_MS` sets the pause between sentences (180 ms by default).
+
 ### 5) Try it now
 
 ```bash
@@ -281,6 +283,7 @@ The practical rule: before you publish commercial content, open the page of the 
 - The model is very slow: try a smaller one (`qwen2.5:3b`), and lower `OLLAMA_NUM_CTX`.
 - The subtitles have spelling mistakes: normal on a CPU. Try `WHISPER_MODEL=small` instead of `base`, and review the text before publishing.
 - Subtitles drift away from the audio: make sure you transcribe `data/voice_clean.wav` (after cleanup), not the raw audio.
+- The voiceover is too slow or too fast: change `PIPER_LENGTH_SCALE` in `.env` (lower is faster, 0.65 is the default), or pass `--length-scale` to `Audio/01_tts_piper.py`.
 - Arabic letters looked broken in a video burned before you updated the repo: burn it again with `python Video_Automation/02_burn_subtitles.py`.
 
 ## License

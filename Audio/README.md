@@ -43,6 +43,24 @@ pip install -r Audio/requirements.txt
    PIPER_CONFIG=./models/piper/ar_JO-kareem-medium.onnx.json
    ```
 
+## سرعة الصوت
+
+سرعة التعليق بتتظبط من `.env`:
+
+```
+PIPER_LENGTH_SCALE=0.65
+PIPER_GAP_MS=180
+```
+
+- `PIPER_LENGTH_SCALE`: طول الفونيم في Piper. أقل = كلام أسرع. 1.0 هو افتراضي Piper، وطلع بطيء في التعليق العربي (حوالي ٧٦ كلمة/دقيقة). 0.65 بيدّي إيقاع حكي طبيعي (حوالي ١١٠ كلمة/دقيقة)، وتحت 0.55 الكلام بيبدأ يتقطّع وWhisper بيغلط فيه أكتر.
+- `PIPER_GAP_MS`: وقفة قصيرة بين الجمل. السكربت بيقص السكوت الزايد اللي Piper بيسيبه في آخر كل جملة، وبعدين بيحط الوقفة دي، عشان الإيقاع يفضل ثابت.
+
+تقدر تغيّرهم لأمر واحد بس من غير ما تعدّل `.env`:
+
+```bash
+python Audio/01_tts_piper.py --script data/script.txt --out data/voice.wav --length-scale 0.6
+```
+
 ## الترتيب
 
 من جذر المستودع:

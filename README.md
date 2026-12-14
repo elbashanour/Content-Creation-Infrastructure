@@ -108,6 +108,8 @@ Copy-Item config.example.env .env
    PIPER_CONFIG=./models/piper/ar_JO-kareem-medium.onnx.json
    ```
 
+**سرعة الكلام:** بتتظبط من `.env` بـ `PIPER_LENGTH_SCALE`. أقل = أسرع. الافتراضي في `config.example.env` هو `0.65` (حوالي ١١٠ كلمة/دقيقة)، وPiper الأصلي على `1.0` بيطلع بطيء للعربي (حوالي ٧٦ كلمة/دقيقة). `PIPER_GAP_MS` بيحدد الوقفة بين الجمل (١٨٠ مللي ثانية افتراضياً).
+
 ### 5) جرّب على طول
 
 ```bash
@@ -281,6 +283,7 @@ python Video_Automation/02_burn_subtitles.py data/draft.mp4 data/subs.srt data/f
 - النموذج بطيء جداً: جرّب نموذج أصغر (`qwen2.5:3b`)، وقلّل `OLLAMA_NUM_CTX`.
 - الترجمة فيها أخطاء إملائية: طبيعي على المعالج. جرّب `WHISPER_MODEL=small` بدل `base`، وراجع النص قبل النشر.
 - الترجمة مش مظبوطة مع الصوت: تأكد إنك بتفرّغ `data/voice_clean.wav` (بعد التنضيف)، مش الصوت الخام.
+- التعليق الصوتي بطيء أو سريع زيادة: عدّل `PIPER_LENGTH_SCALE` في `.env` (أقل = أسرع، 0.65 الافتراضي)، أو جرّب `--length-scale` مع `Audio/01_tts_piper.py`.
 - الحروف العربية طلعت مقطّعة في فيديو قديم اتحرق قبل تحديث المستودع: أعد الحرق بـ `python Video_Automation/02_burn_subtitles.py`.
 
 ## الرخصة
