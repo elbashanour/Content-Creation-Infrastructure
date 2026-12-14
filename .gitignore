@@ -20,6 +20,8 @@ models/
 *.jpeg
 *.webp
 !docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.mp4
 
 # بايثون
 __pycache__/
