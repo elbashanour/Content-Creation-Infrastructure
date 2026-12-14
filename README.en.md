@@ -80,8 +80,11 @@ source .venv/bin/activate
 Then:
 
 ```bash
-pip install -r Scripts/requirements.txt -r Audio/requirements.txt -r Visuals/requirements.txt -r Video_Automation/requirements.txt
+pip install -r Scripts/requirements.txt -r Audio/requirements.txt -r Video_Automation/requirements.txt
+pip install -r Visuals/requirements.txt
 ```
+
+The `Visuals` line installs `rembg`, which needs Python 3.12. On an older Python, run `pip install pillow` instead: every stage works, except image background removal.
 
 ### 3) Settings
 

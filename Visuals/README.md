@@ -33,7 +33,9 @@ source .venv/bin/activate           # لينكس / ماك / Git Bash
 pip install -r Visuals/requirements.txt
 ```
 
-أول مرة `rembg` بيشتغل، بينزّل النموذج (حوالي 176 ميجا) مرة واحدة بس. `rembg` محتاج Python 3.12 أو أحدث.
+أول مرة `rembg` بيشتغل، بينزّل النموذج (حوالي 176 ميجا) مرة واحدة بس.
+
+**مهم:** `rembg` محتاج Python 3.12 أو أحدث. لو عندك نسخة أقدم، `pip install -r Visuals/requirements.txt` هيفشل. ثبّت `pip install pillow` بدل منه، وكل حاجة هتشتغل ما عدا `02_remove_background.py`.
 
 ## الترتيب
 
