@@ -52,7 +52,11 @@ def http_json(url: str, payload: dict | None = None, timeout: int = 60) -> dict:
 
 
 def find_nodes(workflow: dict, class_type: str) -> list[str]:
-    return [key for key, node in workflow.items() if node.get("class_type") == class_type]
+    """بيدوّر على عُقد نوعها class_type. المفاتيح اللي مش عُقد (زي "_شرح") بتتجاهل."""
+    return [
+        key for key, node in workflow.items()
+        if isinstance(node, dict) and node.get("class_type") == class_type
+    ]
 
 
 def build_workflow(base: dict, prompt: str, negative: str, width: int, height: int, seed: int) -> dict:

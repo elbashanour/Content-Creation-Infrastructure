@@ -23,7 +23,23 @@ import urllib.request
 from pathlib import Path
 
 
+def load_env() -> None:
+    """يقرأ .env من مجلد التشغيل أو من جذر المستودع، عشان LANGUAGETOOL_URL يشتغل."""
+    here = Path(__file__).resolve().parent
+    for candidate in (Path.cwd() / ".env", here / ".env", here.parent / ".env"):
+        if not candidate.is_file():
+            continue
+        for raw in candidate.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+        return
+
+
 def main() -> int:
+    load_env()
     parser = argparse.ArgumentParser(description="تدقيق لغوي للسكريبت")
     parser.add_argument("--file", default="data/script.txt", help="ملف السكريبت")
     parser.add_argument("--lang", default="ar", help="لغة النص (ar للعربي، en للإنجليزي)")
