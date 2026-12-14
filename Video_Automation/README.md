@@ -8,35 +8,45 @@
 |---|---|---|
 | FFmpeg | المحرك الأساسي: دمج، قص، ضغط، حرق الترجمة، معايرة الصوت | LGPL-2.1+ / GPL-2.0+ |
 | MoviePy | تجميع الصور مع الصوت بالكود، من غير برنامج مونتاج | MIT |
-| pysubs2 | تعديل ملفات الترجمة (توقيت، خط، دمج) | MIT |
 | auto-editor | قص السكوت والوقت الميت أوتوماتيك | Unlicense |
 | Manim | رسومات توضيحية متحركة (أرقام ومخططات) | MIT |
 | OBS Studio | تسجيل الشاشة أو الكاميرا لو محتاج تصوّر بنفسك | GPL-2.0 |
 
 ## التثبيت
 
+من **جذر المستودع**:
+
 ```bash
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
 ```
 
-FFmpeg لازم يكون متثبت على مستوى الجهاز (شوف README الرئيسي).
+```powershell
+.venv\Scripts\Activate.ps1          # ويندوز PowerShell
+```
+
+```bash
+source .venv/bin/activate           # لينكس / ماك / Git Bash
+pip install -r Video_Automation/requirements.txt
+```
+
+FFmpeg لازم يكون متثبت على مستوى الجهاز (شوف README الرئيسي). لو هتستخدم `04_auto_cut_silence.py`، ثبّت كمان `pip install auto-editor`.
 
 ## الترتيب
 
+من جذر المستودع:
+
 ```bash
 # 1) صور + صوت → فيديو مسودة
-python 01_build_video.py --images data/slides --audio data/voice_clean.wav --out data/draft.mp4
+python Video_Automation/01_build_video.py --images data/slides --audio data/voice_clean.wav --out data/draft.mp4
 
 # 2) حرق الترجمة على الفيديو
-bash 02_burn_subtitles.sh data/draft.mp4 data/subs.srt data/final.mp4
+python Video_Automation/02_burn_subtitles.py data/draft.mp4 data/subs.srt data/final.mp4
 
 # 3) (اختياري) دمج أكتر من مقطع + موسيقى خلفية
-bash 03_concat_and_mix.sh data/final.mp4 data/intro.mp4 --music data/music.mp3 --out data/published.mp4
+python Video_Automation/03_concat_and_mix.py data/final.mp4 data/intro.mp4 --music data/music.mp3 --out data/published.mp4
 
 # 4) (اختياري) قص السكوت من فيديو مسجّل
-bash 04_auto_cut_silence.sh data/raw_recording.mp4 data/clean.mp4
+python Video_Automation/04_auto_cut_silence.py data/raw_recording.mp4 data/clean.mp4
 ```
 
 ## ليه الترجمة بتتحرق بـ FFmpeg مش بـ MoviePy؟
@@ -45,8 +55,12 @@ bash 04_auto_cut_silence.sh data/raw_recording.mp4 data/clean.mp4
 
 ## مهم للعربي في الترجمة
 
-محرك libass محتاج خط بيدعم العربي. ثبّت خط زي **Cairo** أو **Noto Naskh Arabic** على الجهاز، وبعدين مرر اسمه:
+المستودع فيه خط عربي جاهز في `fonts/`، و`02_burn_subtitles.py` بيوجّه libass للمجلد ده أوتوماتيك، فالترجمة بتطلع مظبوطة على أي جهاز حتى لو مفيش خط عربي متثبت في النظام.
+
+لو عايز خط تاني:
 
 ```bash
-FONT="Noto Naskh Arabic" bash 02_burn_subtitles.sh data/draft.mp4 data/subs.srt data/final.mp4
+python Video_Automation/02_burn_subtitles.py data/draft.mp4 data/subs.srt data/final.mp4 --font "Cairo"
 ```
+
+وحجم الخط والمسافة من تحت بيتظبطوا بـ `--size` و `--margin` (الافتراضي 15 و40، مناسبين لفيديو رأسي 1080×1920).
