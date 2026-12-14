@@ -96,7 +96,7 @@ def main() -> int:
     audio.close()
 
     print(f"\n✓ الفيديو: {out}")
-    print("الخطوة اللي بعدها: bash 02_burn_subtitles.sh", out, "data/subs.srt data/final.mp4")
+    print("الخطوة اللي بعدها: python Video_Automation/02_burn_subtitles.py", out, "data/subs.srt data/final.mp4")
     return 0
 
 

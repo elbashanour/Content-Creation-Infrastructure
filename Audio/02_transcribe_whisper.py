@@ -159,7 +159,7 @@ def main() -> int:
     print(f"✓ الترجمة: {out} ({len(cues)} مقطع)")
     print(f"✓ النص الكامل: {transcript_path}")
     print(f"✓ التوقيت التفصيلي: {json_path}")
-    print("الخطوة اللي بعدها: bash ../Video_Automation/02_burn_subtitles.sh data/draft.mp4", out, "data/final.mp4")
+    print("الخطوة اللي بعدها: python Video_Automation/02_burn_subtitles.py data/draft.mp4", out, "data/final.mp4")
     return 0
 
 

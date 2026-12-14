@@ -152,7 +152,7 @@ def main() -> int:
         except OSError:
             pass
 
-    print("الخطوة اللي بعدها: bash 03_clean_audio.sh", out_path, "data/voice_clean.wav")
+    print("الخطوة اللي بعدها: python Audio/03_clean_audio.py", out_path, "data/voice_clean.wav")
     return 0
 
 
