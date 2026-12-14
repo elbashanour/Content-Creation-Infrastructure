@@ -7,6 +7,7 @@
 | الأداة | الوظيفة في هذا المجلد | الرخصة |
 |---|---|---|
 | Piper | تحويل السكريبت لصوت بشري محلي، سريع وخفيف | GPL-3.0 |
+| Chatterbox Multilingual | صوت عربي فصحى على المعالج، بديل Piper لو اللكنة الأردنية مش مناسبة | MIT |
 | faster-whisper | تفريغ الصوت لنص بوقت لكل مقطع، وده اللي بيصنع الترجمة | MIT |
 | Silero VAD | تحديد الكلام والسكوت (شغال جوه faster-whisper) | MIT |
 | DeepFilterNet | إزالة ضوضاء الخلفية (اختياري، لو التسجيل فيه دوشة) | MIT / Apache-2.0 |
@@ -77,6 +78,17 @@ python Audio/02_transcribe_whisper.py --audio data/voice_clean.wav --out data/su
 ```
 
 `02_transcribe_whisper.py` بيكتب كمان `data/subs.txt` (النص الكامل) و`data/subs.json` (التوقيت التفصيلي لكل مقطع).
+
+## صوت فصحى بـ Chatterbox (اختياري)
+
+لو لكنة صوت Piper العربي مش مناسبة، فيه بديل بترخيص MIT وبيعمل فصحى، وبيشتغل على المعالج من غير كارت شاشة. أمر واحد على ويندوز:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Audio\setup_chatterbox_windows.ps1
+```
+
+الخطوات والأحجام والأوقات والأخطاء الشائعة كلها في [CHATTERBOX-AR.md](CHATTERBOX-AR.md).
+المخرج WAV مونو 24000 هرتز، بيدخل على `03_clean_audio.py` زي صوت Piper بالظبط.
 
 ## ليه بنفرّغ الصوت بدل ما نحسب التوقيت؟
 
