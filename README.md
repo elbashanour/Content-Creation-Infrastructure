@@ -1,5 +1,11 @@
 # البنية التحتية لصناعة المحتوى
 
+[English version →](README.en.md)
+
+**In short:** a free, open-source stack for making a full video on your own machine. Research and scripting, voiceover and transcription, images, and automated editing. 28 open-source tools with licenses that allow commercial use, runnable templates, and one pipeline script. No subscriptions, no API keys, no paid services.
+
+---
+
 مستودع فيه كل الأدوات المجانية اللي تحتاجها لتصنيع فيديو كامل: من الفكرة، للسكريبت، للتعليق الصوتي، للصور، للمونتاج النهائي. كل أداة هنا مفتوحة المصدر ورخصتها تسمح بالاستخدام الشخصي والتجاري، ومفيش اشتراك ولا سعر ولا خدمة مدفوعة.
 
 الفكرة ببساطة: بدل ما تدفع شهرياً لخمس خدمات مختلفة، كل حاجة بتشتغل على جهازك، وبتكلفتك الوحيدة هي وقت الجهاز.
@@ -188,3 +194,4 @@ bash Video_Automation/02_burn_subtitles.sh data/draft.mp4 data/subs.srt data/fin
 - `ollama: connection refused`: خدمة Ollama مش شغالة، شغّلها من قائمة ابدأ.
 - النموذج بطيء جداً: جرّب نموذج أصغر (`qwen2.5:3b`)، وقلّل `OLLAMA_NUM_CTX`.
 - الترجمة مش مظبوطة مع الصوت: جرّب نموذج Whisper أكبر شوية (`small` بدل `base`)، وتأكد إن الصوت نضيف.
+
