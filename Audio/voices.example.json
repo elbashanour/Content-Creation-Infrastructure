@@ -1,0 +1,22 @@
+{
+  "_شرح": "انسخ الملف ده لـ voices.json وعدّل المسارات. الأصوات بتتنزل مجاناً من https://huggingface.co/rhasspy/piper-voices",
+  "voices": {
+    "ar_jo_kareem": {
+      "model": "./models/piper/ar_JO-kareem-medium.onnx",
+      "config": "./models/piper/ar_JO-kareem-medium.onnx.json",
+      "note": "صوت عربي أردني، متوسط الجودة، سريع على المعالج"
+    },
+    "ar_jo_laila": {
+      "model": "./models/piper/ar_JO-laila-medium.onnx",
+      "config": "./models/piper/ar_JO-laila-medium.onnx.json",
+      "note": "صوت عربي نسائي"
+    },
+    "en_us_lessac": {
+      "model": "./models/piper/en_US-lessac-medium.onnx",
+      "config": "./models/piper/en_US-lessac-medium.onnx.json",
+      "note": "صوت إنجليزي أمريكي"
+    }
+  },
+  "extra_args": [],
+  "_extra_args_شرح": "أي إعدادات إضافية لأمر piper، مثال: [\"--length-scale\", \"1.1\"] لسرعة أبطأ"
+}

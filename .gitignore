@@ -1,0 +1,29 @@
+# بيانات المشاريع (مش جزء من الكود)
+data/
+output/
+assets/
+models/
+
+# ملفات الإعدادات والأسرار
+.env
+*.key
+*.pem
+
+# ملفات وسيطة ثقيلة
+*.wav
+*.mp3
+*.mp4
+*.mov
+*.mkv
+*.png
+*.jpg
+*.jpeg
+*.webp
+!docs/**/*.png
+
+# بايثون
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

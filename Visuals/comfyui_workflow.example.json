@@ -1,0 +1,42 @@
+{
+  "_شرح": "ده ملف workflow بصيغة API (مش صيغة الواجهة). تجيبه من ComfyUI بـ: Settings > Enable Dev mode Options، بعدين زرار Export (API). القالب بيستخدم 6 عُقد أساسية: تحميل الموديل، وصف إيجابي، وصف سلبي، صورة فاضية، KSampler، حفظ الصورة.",
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 42,
+      "steps": 20,
+      "cfg": 8.0,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0,
+      "model": ["4", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": { "ckpt_name": "v1-5-pruned-emaonly.safetensors" }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": { "width": 1080, "height": 1920, "batch_size": 1 }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": { "text": "", "clip": ["4", 1] }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": { "text": "نص مشوّه، جودة واطية، علامة مائية", "clip": ["4", 1] }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["3", 0], "vae": ["4", 2] }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": { "filename_prefix": "slide", "images": ["8", 0] }
+  }
+}
